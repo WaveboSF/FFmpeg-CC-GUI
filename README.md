@@ -2,7 +2,7 @@
 
 **Convert videos on macOS, Windows and Linux.** Process a single file or a folder, choose audio tracks and subtitles, preserve Dolby Atmos, or remux MKV to MP4. The app uses FFmpeg and runs without Python.
 
-**[macOS 0.99](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.99) · [Windows and Linux 0.95](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.95)**
+**[Download FFmpeg CC GUI 0.99 for macOS, Windows and Linux](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.99)**
 
 ![FFmpeg CC GUI 0.95 on Linux: the empty window at the start](docs/images/ffmpeg-cc-gui-0.95.png)
 
@@ -10,16 +10,27 @@
 
 | Platform | Download | Checksum |
 |---|---|---|
-| macOS 0.99, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip.sha256) |
-| Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-windows-x64.zip.sha256) |
-| Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-linux-x86_64.tar.gz.sha256) |
+| macOS, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip.sha256) |
+| Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-windows-x64.zip.sha256) |
+| Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-linux-x86_64.tar.gz.sha256) |
 
-## macOS 0.99
+## What's new in 0.99
 
-- Select **CPU / Apple** for software encoding or Apple VideoToolbox. Available choices depend on your FFmpeg installation and the output container.
-- H.264 and H.265 work in software or via VideoToolbox. HEVC encoded through VideoToolbox uses the `hvc1` tag in MP4 and MOV.
-- For AV1, choose MKV, MP4 or WebM and **AV1 (libsvtav1)**. The software encoder uses the target bitrate without a Strict VBV cap.
+- For **AV1**, choose MKV, MP4 or WebM. Select **AV1 (libsvtav1)** to encode on the CPU. SVT-AV1 uses the target bitrate without a Strict VBV cap.
+- On Linux and Windows, choose **AV1 (av1_nvenc)** on a compatible NVIDIA card. The FFmpeg build must include the encoder. AV1 playback alone does not establish hardware encoding support.
+- On macOS, **CPU / Apple** offers software encoders and Apple VideoToolbox for H.264 and H.265. VideoToolbox HEVC uses the `hvc1` tag in MP4 and MOV. AV1 export uses the CPU, including on Macs with hardware AV1 decoding.
 - The **Batch Cutter** button passes your current video or batch folder to the installed companion.
+
+## Installation
+
+### Windows and Linux
+
+- **Windows x64** · Extract the ZIP and run `install-ffmpeg-converter.cmd`. The app is unsigned, so SmartScreen may show a warning.
+- **Linux x86-64** · Extract the archive and run `sh install-ffmpeg-converter.sh` in the extracted folder. The binary requires glibc 2.43 or newer.
+
+Both installers work for the current user. You can also run the extracted program directly. The archives do not include FFmpeg.
+
+### macOS
 
 1. Extract the universal ZIP and open the support folder.
 2. Run `install-ffmpeg-converter.command` to install `FFmpeg Converter.app` in `~/Applications`.
