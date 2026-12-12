@@ -1,6 +1,6 @@
 # FFmpeg CC GUI
 
-**A graphical front end for ffmpeg, for macOS, Windows and Linux.** Convert videos with hardware encoders (NVIDIA NVENC, AMD AMF, Intel QSV, Apple VideoToolbox) or in software, run whole folders as a batch, pick audio tracks and subtitles, keep Dolby Atmos intact and remux MKV to MP4 - all in one window. One program file, no Python needed.
+**Convert videos on macOS, Windows and Linux.** Process a single file or a folder, choose audio tracks and subtitles, preserve Dolby Atmos, or remux MKV to MP4. The app uses FFmpeg and runs without Python.
 
 **[macOS 0.99](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.99) · [Windows and Linux 0.95](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.95)**
 
@@ -21,15 +21,17 @@
 - For AV1, choose MKV, MP4 or WebM and **AV1 (libsvtav1)**. The software encoder uses the target bitrate without a Strict VBV cap.
 - The **Batch Cutter** button passes your current video or batch folder to the installed companion.
 
-Download **FFmpeg-CC-GUI-0.99-macos-universal.zip**, extract it and run `install-ffmpeg-converter.command` in the support folder. It installs `FFmpeg Converter.app` in `~/Applications` for the current user.
+1. Extract the universal ZIP and open the support folder.
+2. Run `install-ffmpeg-converter.command` to install `FFmpeg Converter.app` in `~/Applications`.
+3. Open the app from your Applications folder. The bundle keeps the filename `FFmpeg Converter.app`. With Batch Cutter installed, the window title is **FFmpeg CC GUI**.
 
 You need `ffmpeg` and `ffprobe`. Homebrew users can install FFmpeg with `brew install ffmpeg`. The app also checks `/opt/homebrew/bin` and `/usr/local/bin`.
 
-The universal binary includes Apple silicon and Intel. Tested on Apple silicon with FFmpeg 9.1. The Intel build has not been run. The installer signs the local copy ad hoc. The app is not notarized by Apple.
+The universal app includes builds for Apple silicon and Intel. We tested on Apple silicon with FFmpeg 9.1. The Intel build is untested. The installer signs the local copy ad hoc. Apple has not notarized it, so macOS may display a warning.
 
 ## What it does
 
-- **Hardware and software encoding:** NVENC, AMF and Quick Sync for AV1, HEVC and H.264, plus CPU encoders; every graphics card is listed in the Encoder box and only the codecs it can really encode are offered.
+- **Hardware and software encoding.** Choose from the encoders available for your device and container. On macOS, Apple VideoToolbox handles H.264 and H.265. SVT-AV1 runs on the CPU. On Windows and Linux, supported cards can use NVENC, AMF or Quick Sync.
 - **Batch Folder:** point at a folder, or open the file dialog and select the videos to convert; one folder up with a click.
 - **Audio tracks and subtitles:** choose which tracks go along, copy or re-encode the audio; Dolby Atmos tracks are marked and protected.
 - **Recommended bitrate and Command Preview:** see the ffmpeg command before you run it; after a run it tells the finished file, its size and how much was saved.
@@ -38,11 +40,11 @@ The universal binary includes Apple silicon and Intel. Tested on Apple silicon w
 
 ## Requirements
 
-`ffmpeg` and `ffprobe` 8.x or 9.1 (a full build on Windows, for example `winget install Gyan.FFmpeg`); the program checks this at every start and says what is missing. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start. AMD and Intel encoding is less tested than NVIDIA. No macOS build is published.
+`ffmpeg` and `ffprobe` 8.x or 9.1 (a full build on Windows, for example `winget install Gyan.FFmpeg`); the program checks this at every start and says what is missing. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start. AMD and Intel encoding is less tested than NVIDIA.
 
 ## Together with Batch Cutter
 
-FFmpeg CC GUI belongs together with **[Batch Cutter](https://github.com/WaveboSF/Batch-Cutter)**, a batch cutter from the same author: mark the cut once and every file of a folder is cut at the same point, without re-encoding. The **Batch Cutter** button starts it on the Batch Folder or the Input File.
+The **Batch Cutter** button opens your batch folder or input file in [Batch Cutter](https://github.com/WaveboSF/Batch-Cutter). A cut without rotation copies the selected streams. Use **Open results in Converter** to send the result back.
 
 ## The Python version
 
@@ -60,3 +62,5 @@ maintainer sets the direction, decides what ships—and occasionally says,
 Three of us made this one: S.F. (direction and decisions), Claude from Anthropic and Codex from OpenAI.
 
 The public repository contains downloads, documentation and notices; the application source remains private. MIT licence (`LICENSE`); the licences of the built-in libraries are listed in `LICENSES/THIRD-PARTY-CRATES.txt`.
+
+See also the [licence for the bundled symbol font](LICENSES/FFmpegCCSymbols-DejaVu-subset.txt).
