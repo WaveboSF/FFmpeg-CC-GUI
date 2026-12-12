@@ -1,8 +1,8 @@
-# FFmpeg CC GUI 0.95
+# FFmpeg CC GUI
 
-**A graphical front end for ffmpeg, for Windows and Linux.** Convert videos with hardware encoders (NVIDIA NVENC, AMD AMF, Intel QSV) or in software, run whole folders as a batch, pick audio tracks and subtitles, keep Dolby Atmos intact and remux MKV to MP4 - all in one window. One program file, no Python needed.
+**A graphical front end for ffmpeg, for macOS, Windows and Linux.** Convert videos with hardware encoders (NVIDIA NVENC, AMD AMF, Intel QSV, Apple VideoToolbox) or in software, run whole folders as a batch, pick audio tracks and subtitles, keep Dolby Atmos intact and remux MKV to MP4 - all in one window. One program file, no Python needed.
 
-**[Download FFmpeg CC GUI 0.95](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.95)**
+**[macOS 0.99](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.99) · [Windows and Linux 0.95](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/tag/v0.95)**
 
 ![FFmpeg CC GUI 0.95 on Linux: the empty window at the start](docs/images/ffmpeg-cc-gui-0.95.png)
 
@@ -10,10 +10,22 @@
 
 | Platform | Download | Checksum |
 |---|---|---|
+| macOS 0.99, Apple silicon and Intel | [Universal ZIP](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.99/FFmpeg-CC-GUI-0.99-macos-universal.zip.sha256) |
 | Windows 10/11, x64 | [Zip](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-windows-x64.zip) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-windows-x64.zip.sha256) |
 | Linux, x86-64, glibc 2.43+ | [Archive](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/FFmpeg-CC-GUI/releases/download/v0.95/FFmpeg-CC-GUI-0.95-linux-x86_64.tar.gz.sha256) |
 
-Each download is one program file plus an optional install script for the current user, the icon and the licence notices.
+## macOS 0.99
+
+- Select **CPU / Apple** for software encoding or Apple VideoToolbox. Available choices depend on your FFmpeg installation and the output container.
+- H.264 and H.265 work in software or via VideoToolbox. HEVC encoded through VideoToolbox uses the `hvc1` tag in MP4 and MOV.
+- For AV1, choose MKV, MP4 or WebM and **AV1 (libsvtav1)**. The software encoder uses the target bitrate without a Strict VBV cap.
+- The **Batch Cutter** button passes your current video or batch folder to the installed companion.
+
+Download **FFmpeg-CC-GUI-0.99-macos-universal.zip**, extract it and run `install-ffmpeg-converter.command` in the support folder. It installs `FFmpeg Converter.app` in `~/Applications` for the current user.
+
+You need `ffmpeg` and `ffprobe`. Homebrew users can install FFmpeg with `brew install ffmpeg`. The app also checks `/opt/homebrew/bin` and `/usr/local/bin`.
+
+The universal binary includes Apple silicon and Intel. Tested on Apple silicon with FFmpeg 9.1. The Intel build has not been run. The installer signs the local copy ad hoc. The app is not notarized by Apple.
 
 ## What it does
 
@@ -26,11 +38,11 @@ Each download is one program file plus an optional install script for the curren
 
 ## Requirements
 
-`ffmpeg` and `ffprobe` 8.x (a full build on Windows, for example `winget install Gyan.FFmpeg`); the program checks this at every start and says what is missing. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start. AMD and Intel encoding is less tested than NVIDIA. No macOS build is published.
+`ffmpeg` and `ffprobe` 8.x or 9.1 (a full build on Windows, for example `winget install Gyan.FFmpeg`); the program checks this at every start and says what is missing. Linux needs glibc 2.43 or newer (Ubuntu 26.04 or newer). The Windows file is not code-signed, so SmartScreen may warn on first start. AMD and Intel encoding is less tested than NVIDIA. No macOS build is published.
 
 ## Together with Batch Cutter
 
-FFmpeg CC GUI belongs together with **[Batch Cutter](https://github.com/WaveboSF/Batch-Cutter)**, a lossless batch cutter from the same author: mark the cut once and every file of a folder is cut at the same point, without re-encoding. The **Batch Cutter** button starts it on the Batch Folder or the Input File.
+FFmpeg CC GUI belongs together with **[Batch Cutter](https://github.com/WaveboSF/Batch-Cutter)**, a batch cutter from the same author: mark the cut once and every file of a folder is cut at the same point, without re-encoding. The **Batch Cutter** button starts it on the Batch Folder or the Input File.
 
 ## The Python version
 
